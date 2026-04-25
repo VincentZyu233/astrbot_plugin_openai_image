@@ -1,0 +1,86 @@
+{
+  "base_url": {
+    "description": "API Base URL",
+    "hint": "OpenAI 兼容端点，需以 /v1 结尾或不带 /v1 均可（自动适配）",
+    "type": "string",
+    "default": "https://api.openai.com/v1"
+  },
+  "api_key": {
+    "description": "API Key",
+    "hint": "用于鉴权的 Bearer Token",
+    "type": "string",
+    "default": ""
+  },
+  "model": {
+    "description": "模型名称",
+    "hint": "如 gpt-image-1、dall-e-3，或第三方端点支持的任意模型名",
+    "type": "string",
+    "default": "gpt-image-1"
+  },
+  "size": {
+    "description": "图片尺寸",
+    "hint": "auto 由模型自行决定；常用 1024x1024、1024x1536、1536x1024、1792x1024、1024x1792",
+    "type": "string",
+    "default": "1024x1024",
+    "options": [
+      "auto",
+      "1024x1024",
+      "1024x1536",
+      "1536x1024",
+      "1792x1024",
+      "1024x1792"
+    ]
+  },
+  "quality": {
+    "description": "图片质量",
+    "hint": "gpt-image-1 用 auto/low/medium/high；dall-e-3 用 standard/hd",
+    "type": "string",
+    "default": "auto",
+    "options": [
+      "auto",
+      "low",
+      "medium",
+      "high",
+      "standard",
+      "hd"
+    ]
+  },
+  "timeout": {
+    "description": "请求超时（秒）",
+    "type": "int",
+    "slider": {
+      "min": 10,
+      "max": 300,
+      "step": 5
+    },
+    "default": 60
+  },
+  "enable_llm_tool": {
+    "description": "启用 LLM 工具",
+    "hint": "启用后 Agent 可在对话中自动调用生图工具",
+    "type": "bool",
+    "default": true
+  },
+  "max_reference_images": {
+    "description": "最大参考图数量",
+    "hint": "图生图时最多取前 N 张，超出忽略",
+    "type": "int",
+    "slider": {
+      "min": 1,
+      "max": 8,
+      "step": 1
+    },
+    "default": 4
+  },
+  "max_reference_size_mb": {
+    "description": "单张参考图最大大小 (MB)",
+    "hint": "超过此大小的参考图会被忽略",
+    "type": "int",
+    "slider": {
+      "min": 1,
+      "max": 30,
+      "step": 1
+    },
+    "default": 10
+  }
+}

@@ -1,0 +1,6 @@
+name: astrbot_plugin_openai_image
+display_name: OpenAI 生图
+desc: 通过兼容 OpenAI 协议的 /images/generations 接口生成图片，支持指令调用和 LLM Agent 自动调用
+version: v0.2.0
+author: zlinwzx147258
+astrbot_version: ">=4.10.4"
